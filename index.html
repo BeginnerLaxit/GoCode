@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GoCode</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#000;
+    color:#00ff00;
+    font-family:monospace;
+}
+
+header{
+    background:#111;
+    padding:15px;
+    text-align:center;
+    border-bottom:2px solid #00ff00;
+}
+
+header h1{
+    color:#00ff00;
+}
+
+#terminal{
+    height:75vh;
+    overflow-y:auto;
+    padding:15px;
+}
+
+.line{
+    margin:5px 0;
+}
+
+.input-box{
+    position:fixed;
+    bottom:0;
+    width:100%;
+    background:#111;
+    padding:10px;
+    display:flex;
+}
+
+input{
+    flex:1;
+    background:#000;
+    color:#00ff00;
+    border:1px solid #00ff00;
+    padding:10px;
+    font-family:monospace;
+}
+
+button{
+    margin-left:5px;
+    padding:10px 15px;
+    background:#00ff00;
+    border:none;
+    cursor:pointer;
+    font-weight:bold;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>GoCode</h1>
+    <p>Web Terminal Inspired by Termux</p>
+</header>
+
+<div id="terminal">
+    <div class="line">Welcome to GoCode!</div>
+    <div class="line">Type "help" to see available commands.</div>
+</div>
+
+<div class="input-box">
+    <input type="text" id="command" placeholder="Enter command...">
+    <button onclick="runCommand()">Run</button>
+</div>
+
+<script>
+function runCommand() {
+
+    let input = document.getElementById("command");
+    let cmd = input.value.trim().toLowerCase();
+    let terminal = document.getElementById("terminal");
+
+    let output = "";
+
+    switch(cmd){
+
+        case "help":
+            output = `
+            Available Commands:<br>
+            help - Show commands<br>
+            about - About GoCode<br>
+            date - Show date<br>
+            time - Show time<br>
+            whoami - User info<br>
+            clear - Clear screen<br>
+            github - Open GitHub
+            `;
+            break;
+
+        case "about":
+            output = "GoCode is a browser-based terminal website.";
+            break;
+
+        case "date":
+            output = new Date().toDateString();
+            break;
+
+        case "time":
+            output = new Date().toLocaleTimeString();
+            break;
+
+        case "whoami":
+            output = "Guest User";
+            break;
+
+        case "github":
+            window.open("https://github.com","_blank");
+            output = "Opening GitHub...";
+            break;
+
+        case "clear":
+            terminal.innerHTML = "";
+            input.value = "";
+            return;
+
+        default:
+            output = "Command not found: " + cmd;
+    }
+
+    terminal.innerHTML += `<div class="line">> ${cmd}</div>`;
+    terminal.innerHTML += `<div class="line">${output}</div>`;
+
+    terminal.scrollTop = terminal.scrollHeight;
+    input.value = "";
+}
+
+document.getElementById("command").addEventListener("keypress", function(e){
+    if(e.key === "Enter"){
+        runCommand();
+    }
+});
+</script>
+
+</body>
+      </html>
